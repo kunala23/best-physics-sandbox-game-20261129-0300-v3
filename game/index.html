@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbang! Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>TUMBANG!</h1>
+    <p class="tagline">Physics Sandbox — bangun, lempar, ledakkan, runtuhkan</p>
+  </div>
+  <div class="hud" id="hud">
+    <div class="hud-line"><span id="hud-level">Level 1 — Menara Runtuh</span><span id="hud-score">Skor: 0</span></div>
+    <div class="hud-goal" id="hud-goal">Jatuhkan kedua balok emas dari menara!</div>
+    <div class="hud-stock" id="hud-stock"></div>
+  </div>
+</header>
+
+<main>
+  <div class="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div class="banner" id="banner"></div>
+    <div class="fail-note" id="fail-note"></div>
+  </div>
+
+  <nav class="toolbar" id="toolbar" aria-label="Peralatan">
+    <button data-tool="grab" class="tool active" title="Pegang (1) — seret benda">✋<span>Pegang</span><kbd>1</kbd></button>
+    <button data-tool="beam" class="tool" title="Balok (2) — seret untuk balok">🪵<span>Balok</span><kbd>2</kbd></button>
+    <button data-tool="plank" class="tool" title="Papan (3) — seret untuk papan">▬<span>Papan</span><kbd>3</kbd></button>
+    <button data-tool="rope" class="tool" title="Tali (4) — seret untuk tali">〰<span>Tali</span><kbd>4</kbd></button>
+    <button data-tool="box" class="tool" title="Kotak (5) — klik untuk kotak">▣<span>Kotak</span><kbd>5</kbd></button>
+    <button data-tool="ball" class="tool" title="Bola (6) — seret untuk melempar">●<span>Bola</span><kbd>6</kbd></button>
+    <button data-tool="bomb" class="tool" title="Bom (7) — klik untuk bom">💣<span>Bom</span><kbd>7</kbd></button>
+    <button data-tool="wheel" class="tool" title="Roda (8) — klik untuk roda">⚙<span>Roda</span><kbd>8</kbd></button>
+    <button data-tool="erase" class="tool" title="Hapus (9) — klik benda">✖<span>Hapus</span><kbd>9</kbd></button>
+    <span class="tool-hint" id="tool-hint">seret benda</span>
+  </nav>
+
+  <div class="controls">
+    <div class="levels" role="group" aria-label="Level">
+      <button data-level="1" class="level active">1 · Menara Runtuh</button>
+      <button data-level="2" class="level">2 · Jembatan</button>
+      <button data-level="3" class="level">3 · Bebas</button>
+    </div>
+    <div class="actions">
+      <button id="btn-send" class="action primary">Kirim Gerobak (R)</button>
+      <button id="btn-undo" class="action" title="Urungkan (U)">↩ Urung</button>
+      <button id="btn-pause" class="action" title="Jeda (Spasi)">⏸ Jeda</button>
+      <button id="btn-reset" class="action" title="Ulangi level">⟳ Ulang</button>
+      <button id="btn-mute" class="action" title="Suara (M)">🔊 Suara</button>
+    </div>
+  </div>
+
+  <section class="howto">
+    <h2>Cara main</h2>
+    <ul>
+      <li><strong>Level 1:</strong> letakkan bom di kaki menara (klik) atau lempar bola (seret). Jatuhkan kedua balok emas ★ ke tanah.</li>
+      <li><strong>Level 2:</strong> bangun jembatan dari anggaran 26 bagian, lalu tekan <em>Kirim Gerobak</em>. Balok yang terlalu tegang menyala merah lalu patah — segitiga lebih kuat daripada persegi!</li>
+      <li><strong>Level 3:</strong> bermain bebas. Ayunkan bola di ujung tali, robohkan rumah, atau bangun menaramu sendiri.</li>
+      <li>Pegang benda apa pun dengan alat Pegang dan seret. <kbd>U</kbd> mengurungkan, <kbd>Spasi</kbd> menjeda, <kbd>M</kbd> mematikan suara.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Tumbang! Physics Sandbox — mesin fisika Verlet tulisan tangan, tanpa pustaka. Suara disintesis WebAudio, tanpa berkas audio.</p>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
