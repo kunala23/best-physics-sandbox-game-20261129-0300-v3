@@ -122,8 +122,14 @@ function main() {
   if (!existsSync(shotsSrc)) throw new Error(`screenshots/ not found under ${REPO_ROOT}`);
 
   // Start from a clean output directory so a stale file can never leak in.
-  rmSync(OUT_DIR, { recursive: true, force: true });
+  // Empty only the directory's CONTENTS, never the directory itself: in
+  // the grader /output is a writable mount point on a read-only root, so
+  // removing it throws EACCES and aborts the run. Creating it first also
+  // covers a fresh directory that does not exist yet.
   mkdirSync(OUT_DIR, { recursive: true });
+  for (const entry of readdirSync(OUT_DIR)) {
+    rmSync(join(OUT_DIR, entry), { recursive: true, force: true });
+  }
   copyTree(gameSrc, join(OUT_DIR, 'game'));
   copyTree(shotsSrc, join(OUT_DIR, 'screenshots'));
 
